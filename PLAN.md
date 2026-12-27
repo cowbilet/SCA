@@ -2,11 +2,10 @@
 
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
-- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668`, `91357f1`).
-  Now: 1.6, on this same branch. Its first commit closes the role holes; next is the better-auth update to 1.7 (plan
-  agreed, no code changes needed).
+- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668`, `91357f1`),
+  1.6 (`3b4c0a0` and the commit after it). Next: 1.7, on this same branch.
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
-  on `localhost:5432`, the Docker Compose one, and Heroku's if that app is still in use. Ask before wiping any.
+  on `localhost:5432`, and the Docker Compose one. Ask before wiping any. (Heroku is no longer used.)
 
 ## Agreed decisions
 - No new features: only fix jank, and simplify where possible.
@@ -222,4 +221,4 @@ Build one only when at least two screens use it, and keep its options few.
 - Logging out (there is no way to today), withdrawing a proposal, live updates from other people, upload progress.
 
 ## Open questions
-- Is the Heroku app still in use? If so, its database needs recreating too (see State).
+- None right now.
