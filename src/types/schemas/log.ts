@@ -4,8 +4,11 @@ import { awardSchema } from './award'
 
 export const futureDate = z.coerce.date<string>().refine(
     (date) => {
-        const today = new Date()
-        return date <= today
+        // The server runs in UTC, where it is still yesterday during an Australian morning
+        const today = new Date().toLocaleDateString('en-CA', {
+            timeZone: 'Australia/Sydney',
+        })
+        return date <= new Date(today)
     },
     {
         message: 'Date cannot be in the future',

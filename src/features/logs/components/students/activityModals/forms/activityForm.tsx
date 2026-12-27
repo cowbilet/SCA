@@ -19,10 +19,11 @@ export default function ActivityForm({
     onValidSubmit?: (values: ActivityFormValues) => Promise<void> | void
 } & Omit<HTMLAttributes<HTMLFormElement>, 'onSubmit'>) {
     const [error, setError] = useState<string | null>(null)
-    const [now] = useState(() => new Date())
+    // en-CA formats the date as YYYY-MM-DD, which the date input needs
+    const [today] = useState(() => new Date().toLocaleDateString('en-CA'))
     const form = useForm({
         defaultValues: {
-            date: new Date(log?.date || now).toISOString().split('T')[0], // Format date as YYYY-MM-DD for input value
+            date: log ? new Date(log.date).toISOString().split('T')[0] : today,
             description: log?.description || '',
         },
         validators: {
