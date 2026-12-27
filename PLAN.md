@@ -2,8 +2,9 @@
 
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
-- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668` and the commit after
-  it). Next: 1.6, on this same branch, which needs its chunk plan agreed first.
+- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668`, `91357f1`).
+  Now: 1.6, on this same branch. Its first commit closes the role holes; next is the better-auth update to 1.7 (plan
+  agreed, no code changes needed).
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
   on `localhost:5432`, the Docker Compose one, and Heroku's if that app is still in use. Ask before wiping any.
 
@@ -55,7 +56,8 @@ Files are kebab-case. `src/api`, `src/hooks`, `src/db`, `src/types`, `src/utils`
   TanStack Start requires Vite 8 and Vite 8 breaks the Nitro 2 build: TanStack, `vite` 8, `@vitejs/plugin-react` 6,
   `@tanstack/devtools-vite` 0.8, `nitro` 3 (exact version) in place of `@tanstack/nitro-v2-vite-plugin`, and
   `.inputValidator()` renamed to `.validator()`.
-- 1.6 better-auth alone. Test login and signup, and whether the API lets someone sign up as an admin.
+- 1.6 better-auth alone. First stop people making themselves admin or assessor, through signup or `/update-user`. Then
+  update it and test login and signup. Admins and assessors are created directly in the database until 1.9.
 - 1.7 Format everything with Prettier in one commit (41 files don't match the rules today).
 - 1.8 GitHub check on every push: types, lint, formatting and build.
 - 1.9 Seed script with a student, a mentor and both kinds of assessor. `pnpm db:seed` points to a missing file today.
