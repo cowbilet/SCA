@@ -1,7 +1,4 @@
-import {
-    useMutation,
-    useQueryClient,
-} from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { deleteLog } from '../api/deleteLog'
 import { logsQueryOptions } from './useLogs'
 import type { LogEntry } from '@/types/schemas/log'
@@ -17,7 +14,12 @@ export function useDeleteLog({ oldLog }: { oldLog: LogEntry }) {
             : oldLog.approved === false
               ? 'rejected'
               : 'approved'
-    const { queryKey: logsKey } = logsQueryOptions(oldLog.award, oldLog.challenge, studentId ?? '', state)
+    const { queryKey: logsKey } = logsQueryOptions(
+        oldLog.award,
+        oldLog.challenge,
+        studentId ?? '',
+        state,
+    )
     return useMutation({
         mutationFn: async () => deleteLog({ data: { logId: oldLog.logId } }),
         onMutate: async () => {
@@ -25,13 +27,10 @@ export function useDeleteLog({ oldLog }: { oldLog: LogEntry }) {
             await queryClient.cancelQueries({ queryKey: logsKey })
 
             const previousLogs = queryClient.getQueryData(logsKey)
-            queryClient.setQueryData(
-                logsKey,
-                (oldData) => {
-                    if (!oldData) return [oldLog]
-                    return oldData.filter((log) => log.logId !== oldLog.logId)
-                },
-            )
+            queryClient.setQueryData(logsKey, (oldData) => {
+                if (!oldData) return [oldLog]
+                return oldData.filter((log) => log.logId !== oldLog.logId)
+            })
             return { previousLogs }
         },
         onError: (_error, _newLog, context) => {

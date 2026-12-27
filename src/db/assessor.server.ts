@@ -2,11 +2,14 @@ import { and, eq } from 'drizzle-orm/sql/expressions/conditions'
 import { sql } from 'drizzle-orm/sql'
 import { db } from './index.server'
 
-import { assessors, challengeProposals, studentChallenge, users } from './schema'
+import {
+    assessors,
+    challengeProposals,
+    studentChallenge,
+    users,
+} from './schema'
 
-export async function dbGetAssessorPending(
-    assessorId: string,
-){
+export async function dbGetAssessorPending(assessorId: string) {
     const assessor = (
         await db
             .select({ state: assessors.state })
@@ -87,7 +90,9 @@ export async function dbGetAssessorStudents(assessorId: string) {
             eq(challengeProposals.studentId, users.id),
         )
         .where(
-            assessor.state === 'NAT' ? undefined : eq(users.state, assessor.state),
+            assessor.state === 'NAT'
+                ? undefined
+                : eq(users.state, assessor.state),
         )
         .groupBy(users.id)
 }

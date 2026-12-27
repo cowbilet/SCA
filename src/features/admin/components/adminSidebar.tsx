@@ -1,7 +1,7 @@
+import AdminUserList from './adminUserList'
+import type { User } from '@/types/schemas/users'
 import SidebarShell from '@/components/sidebarShell'
 import { H1Title } from '@/components/titles'
-import type { User } from '@/types/schemas/users'
-import AdminUserList from './adminUserList'
 
 export default function AdminSidebar({
     admin,
@@ -22,7 +22,11 @@ export default function AdminSidebar({
                 <p className="text-sm text-gray-500 mb-4">
                     Browse state-scoped users.
                 </p>
-                <AdminUserList users={users} selectedUserId={selectedUserId} onSelectUser={onSelectUser} />
+                <AdminUserList
+                    users={users}
+                    selectedUserId={selectedUserId}
+                    onSelectUser={onSelectUser}
+                />
             </div>
         </SidebarShell>
     )

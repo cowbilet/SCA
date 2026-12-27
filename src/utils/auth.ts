@@ -29,7 +29,7 @@ export const ensureSession = createServerFn({ method: 'GET' }).handler(
 )
 const restrictRoleSchema = z.array(z.enum(role.enumValues))
 export const restrictRoles = createServerFn({ method: 'GET' })
-    .inputValidator(restrictRoleSchema)
+    .validator(restrictRoleSchema)
     .handler(async ({ data: roles }) => {
         const session = await ensureSession()
         const user = await dbGetUserById(session.user.id)
@@ -44,7 +44,7 @@ export const restrictRoles = createServerFn({ method: 'GET' })
         return user
     })
 export const restrictToSelf = createServerFn({ method: 'GET' })
-    .inputValidator(z.string())
+    .validator(z.string())
     .handler(async ({ data: userId }) => {
         const session = await ensureSession()
         const user = await dbGetUserById(session.user.id)
@@ -59,7 +59,7 @@ export const restrictToSelf = createServerFn({ method: 'GET' })
         return user
     })
 export const restrictStudentData = createServerFn({ method: 'GET' })
-    .inputValidator(z.uuid())
+    .validator(z.uuid())
     .handler(async ({ data: studentId }) => {
         const session = await ensureSession()
         const user = await dbGetUserById(session.user.id)

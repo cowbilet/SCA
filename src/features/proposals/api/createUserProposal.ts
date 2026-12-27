@@ -23,7 +23,7 @@ const createUserProposalSchema = CreateProposalSchema.extend({
     challenge: challengeSchema.optional(),
 })
 export const createUserProposal = createServerFn({ method: 'POST' })
-    .inputValidator(createUserProposalSchema)
+    .validator(createUserProposalSchema)
     .handler(async ({ data }): Promise<Proposal> => {
         if (!data.award || !data.challenge) {
             throw new Error('Award and challenge must be provided')
@@ -33,7 +33,7 @@ export const createUserProposal = createServerFn({ method: 'POST' })
         // Validate mentor email
         const mentor = await dbGetUserByEmail(mentorEmail)
         if (!mentor || mentor.role !== 'mentor') {
-            throw new Error('Invalid mentor email')
+            throw new Error('No mentor found with this email')
         }
         const studentId = student.userId
         const mentorId = mentor.userId

@@ -1,7 +1,4 @@
-import {
-    useMutation,
-    useQueryClient,
-} from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createLog } from '../api/createLog'
 import { deleteLog } from '../api/deleteLog'
 import { logsQueryOptions } from './useLogs'
@@ -21,7 +18,12 @@ export function useCreateLogEntry({
     const queryClient = useQueryClient()
     const { data } = useSession()
     const studentId = data?.user.id
-    const { queryKey: pendingLogsKey } = logsQueryOptions(award, challenge, studentId ?? '', 'pending')
+    const { queryKey: pendingLogsKey } = logsQueryOptions(
+        award,
+        challenge,
+        studentId ?? '',
+        'pending',
+    )
     return useMutation({
         mutationFn: async ({
             date,
@@ -32,7 +34,9 @@ export function useCreateLogEntry({
             description: string
             files?: Array<File>
         }) => {
-            const logEntry = await createLog({ data: { award, challenge, description, date } })
+            const logEntry = await createLog({
+                data: { award, challenge, description, date },
+            })
 
             if (files.length === 0) {
                 return logEntry
@@ -69,13 +73,10 @@ export function useCreateLogEntry({
                 evidence: '',
                 files: [],
             }
-            queryClient.setQueryData(
-                pendingLogsKey,
-                (oldData) => {
-                    if (!oldData) return [optimisticLog]
-                    return [...oldData, optimisticLog]
-                },
-            )
+            queryClient.setQueryData(pendingLogsKey, (oldData) => {
+                if (!oldData) return [optimisticLog]
+                return [...oldData, optimisticLog]
+            })
 
             return { previousLogs }
         },

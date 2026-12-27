@@ -1,7 +1,4 @@
-import {
-    useMutation,
-    useQueryClient,
-} from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { editLog } from '../api/editLog'
 import type { LogEntry } from '@/types/schemas/log'
 import { uploadFilesForLog } from '@/features/images/hooks/useFileUpload'
@@ -9,9 +6,7 @@ import { useSession } from '@/integrations/better-auth/authClient'
 
 type LogStatus = 'pending' | 'approved' | 'rejected'
 // TODO: Have a look back at this hook and see if we can simplify the logic (might need a structural change to how we query logs)
-function statusFromApproved(
-    approved: boolean | null | undefined,
-): LogStatus {
+function statusFromApproved(approved: boolean | null | undefined): LogStatus {
     if (approved === null || approved === undefined) return 'pending'
     return approved ? 'approved' : 'rejected'
 }
@@ -29,7 +24,12 @@ export function useEditLog({ oldLog }: { oldLog: LogEntry }) {
     const { data } = useSession()
     const studentId = data?.user.id
 
-    const logsPrefixKey = ['logs', oldLog.award, oldLog.challenge, studentId ?? ''] as const
+    const logsPrefixKey = [
+        'logs',
+        oldLog.award,
+        oldLog.challenge,
+        studentId ?? '',
+    ] as const
 
     return useMutation({
         mutationFn: async ({
@@ -46,7 +46,13 @@ export function useEditLog({ oldLog }: { oldLog: LogEntry }) {
             newFiles?: Array<File>
         }) => {
             const logEntry = await editLog({
-                data: { logId: oldLog.logId, date, description, approved, files },
+                data: {
+                    logId: oldLog.logId,
+                    date,
+                    description,
+                    approved,
+                    files,
+                },
             })
 
             if (newFiles.length > 0) {
@@ -84,10 +90,15 @@ export function useEditLog({ oldLog }: { oldLog: LogEntry }) {
             previousLogs.forEach(([key, logs]) => {
                 if (!Array.isArray(logs)) return
                 const selectedStatus = key[4] as string | undefined
-                const shouldContain = statusMatchesFilter(selectedStatus, nextStatus)
+                const shouldContain = statusMatchesFilter(
+                    selectedStatus,
+                    nextStatus,
+                )
 
                 if (shouldContain) {
-                    const hasLog = logs.some((log) => log.logId === oldLog.logId)
+                    const hasLog = logs.some(
+                        (log) => log.logId === oldLog.logId,
+                    )
                     const nextLogs = hasLog
                         ? logs.map((log) =>
                               log.logId === oldLog.logId ? updatedLog : log,
@@ -99,7 +110,9 @@ export function useEditLog({ oldLog }: { oldLog: LogEntry }) {
                     return
                 }
 
-                const nextLogs = logs.filter((log) => log.logId !== oldLog.logId)
+                const nextLogs = logs.filter(
+                    (log) => log.logId !== oldLog.logId,
+                )
                 queryClient.setQueryData<Array<LogEntry>>(key, nextLogs)
             })
 
@@ -117,7 +130,12 @@ export function useEditLog({ oldLog }: { oldLog: LogEntry }) {
             if (!studentId) return
             await queryClient.invalidateQueries({ queryKey: logsPrefixKey })
             await queryClient.invalidateQueries({
-                queryKey: ['files', oldLog.award, oldLog.challenge, oldLog.logId],
+                queryKey: [
+                    'files',
+                    oldLog.award,
+                    oldLog.challenge,
+                    oldLog.logId,
+                ],
             })
         },
     })

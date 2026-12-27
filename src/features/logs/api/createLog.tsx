@@ -8,7 +8,7 @@ import { futureDate } from '@/types/schemas/log'
 import { dbGetProposal } from '@/db/proposals.server'
 
 export const createLog = createServerFn({ method: 'POST' })
-    .inputValidator(
+    .validator(
         z.object({
             award: awardSchema,
             challenge: challengeSchema,
@@ -22,7 +22,7 @@ export const createLog = createServerFn({ method: 'POST' })
         const proposalData = await dbGetProposal(
             student.userId,
             award,
-            challenge
+            challenge,
         )
         if (!proposalData || proposalData.status !== 'completed') {
             throw new Error("You don't have a proposal for this challenge")

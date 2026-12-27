@@ -4,7 +4,7 @@ import { restrictToSelf } from '@/utils/auth'
 import { dbDeleteLogEntry, dbGetLogEntry } from '@/db/logs.server'
 
 export const deleteLog = createServerFn({ method: 'POST' })
-    .inputValidator(
+    .validator(
         z.object({
             logId: z.uuid(),
         }),

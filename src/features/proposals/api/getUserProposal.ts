@@ -14,7 +14,7 @@ const getUserProposalSchema = z.object({
     studentId: z.uuid(),
 })
 export const getUserProposal = createServerFn({ method: 'GET' })
-    .inputValidator(getUserProposalSchema)
+    .validator(getUserProposalSchema)
     .handler(async ({ data }): Promise<Proposal | null> => {
         const { award, challenge, studentId } = data
         await restrictStudentData({ data: studentId })

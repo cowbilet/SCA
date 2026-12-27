@@ -13,15 +13,13 @@ export default function PendingList() {
         <div className="flex flex-col gap-4">
             {(() => {
                 if (isLoading) {
-                    return (
-                        <Skeleton count={3} height={80} className="mb-2" />
-                    )
+                    return <Skeleton count={3} height={80} className="mb-2" />
                 }
                 if (isError) {
                     return (
                         <div className="p-4 bg-red-100 border border-red-400 text-red-700 rounded">
-                            Error loading pending proposals. Please try
-                            again later.
+                            Error loading pending proposals. Please try again
+                            later.
                         </div>
                     )
                 }
@@ -38,18 +36,20 @@ export default function PendingList() {
     )
 }
 function PendingListItem({
-    pending
+    pending,
 }: {
     pending: {
-        studentId: string,
-        award: Award,
-        challenge: Challenge,
-        type: 'log' | 'proposal' | 'submission',
+        studentId: string
+        award: Award
+        challenge: Challenge
+        type: 'log' | 'proposal' | 'submission'
     }
 }) {
-    const { data: student, isLoading, isError } = useStudentById(
-        pending.studentId,
-    )
+    const {
+        data: student,
+        isLoading,
+        isError,
+    } = useStudentById(pending.studentId)
 
     const studentName = isLoading
         ? 'Loading student...'
@@ -83,7 +83,8 @@ function PendingListItem({
             <p className="text-gray-500 text-xs min-h-5">{studentEmail}</p>
             {isError && (
                 <p className="text-red-600 text-xs min-h-5">
-                    Student details unavailable. You can still review this proposal.
+                    Student details unavailable. You can still review this
+                    proposal.
                 </p>
             )}
             <div className="flex flex-row justify-start gap-2">
@@ -99,9 +100,14 @@ const PendingTagColors = {
     submission: 'text-blue-700 bg-blue-100 border-blue-500',
     log: 'text-green-700 bg-green-100 border-green-500',
 }
-function PendingTag({type}: { type: 'proposal' | 'submission' | 'log' }) {
+function PendingTag({ type }: { type: 'proposal' | 'submission' | 'log' }) {
     return (
-        <span className={clsx('text-xs font-semibold px-2 py-1 rounded', PendingTagColors[type])}>
+        <span
+            className={clsx(
+                'text-xs font-semibold px-2 py-1 rounded',
+                PendingTagColors[type],
+            )}
+        >
             {capitalizeFirstLetter(type)}
         </span>
     )

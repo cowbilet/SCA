@@ -9,6 +9,30 @@ pnpm install
 pnpm dev
 ```
 
+## Test data
+
+With Postgres running locally and `DATABASE_URL` set in `.env.local`:
+
+```bash
+pnpm db:reset
+```
+
+This **deletes everything** in that database, rebuilds the tables and adds test accounts. It only runs on `localhost`. Every
+password is `password`:
+
+| Login                  | Role                                                 |
+| ---------------------- | ---------------------------------------------------- |
+| `alice@example.com`    | NSW student with work at every stage                 |
+| `ben@example.com`      | VIC student with only bronze                         |
+| `new@example.com`      | NSW student with nothing yet, for a run from scratch |
+| `mentor@example.com`   | Mentor to Alice and Ben                              |
+| `nsw@example.com`      | NSW state assessor                                   |
+| `vic@example.com`      | VIC state assessor                                   |
+| `national@example.com` | National assessor                                    |
+| `admin@example.com`    | National admin                                       |
+
+Uploading files also needs Garage: `docker compose up garage`.
+
 # Building For Production
 
 To build this application for production:
@@ -50,14 +74,6 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 ```
 
 The app listens on port `3000` and the database is available on the default Postgres port `5432`.
-
-## Testing
-
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
-
-```bash
-pnpm test
-```
 
 ## Styling
 

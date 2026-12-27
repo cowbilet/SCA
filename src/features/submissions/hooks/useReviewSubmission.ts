@@ -12,9 +12,13 @@ export function useReviewSubmission(
     challenge: Challenge,
 ) {
     const queryClient = useQueryClient()
-    const { queryKey: challengeKey } = challengeQueryOptions(award, challenge, studentId)
+    const { queryKey: challengeKey } = challengeQueryOptions(
+        award,
+        challenge,
+        studentId,
+    )
     const { queryKey: pendingProposalsKey } = usePendingOptions()
-    
+
     return useMutation({
         mutationKey: ['reviewSubmission', studentId, award, challenge],
         mutationFn: (data: { notes: string; accepted: boolean }) =>
@@ -24,8 +28,7 @@ export function useReviewSubmission(
         onMutate: async (data) => {
             await queryClient.cancelQueries({ queryKey: challengeKey })
             await queryClient.cancelQueries({ queryKey: pendingProposalsKey })
-            const previousChallenge =
-                queryClient.getQueryData(challengeKey)
+            const previousChallenge = queryClient.getQueryData(challengeKey)
             if (!previousChallenge) {
                 return { previousChallenge }
             }

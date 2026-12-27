@@ -9,17 +9,12 @@ const userStudentIdSchema = z.object({
 })
 
 export const getUserById = createServerFn({ method: 'GET' })
-    .inputValidator(userStudentIdSchema)
+    .validator(userStudentIdSchema)
     .handler(async ({ data }): Promise<User> => {
         const user = await dbGetUserById(data.studentId)
         if (!user) {
             throw new Error('User not found')
         }
         await restrictStudentData({ data: user.userId })
-        return {
-            userId: user.userId,
-            name: user.name,
-            email: user.email,
-            role: user.role,
-        }
+        return user
     })

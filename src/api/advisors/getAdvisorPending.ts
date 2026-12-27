@@ -7,13 +7,9 @@ export const getAdvisorPending = createServerFn({ method: 'GET' }).handler(
     async () => {
         const user = await restrictRoles({ data: ['mentor', 'assessor'] })
         if (user.role === 'mentor') {
-            return await dbGetMentorPending(
-                user.userId,
-            )
+            return await dbGetMentorPending(user.userId)
         } else {
-            return await dbGetAssessorPending(
-                user.userId,
-            )
+            return await dbGetAssessorPending(user.userId)
         }
     },
 )

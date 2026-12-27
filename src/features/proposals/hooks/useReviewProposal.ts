@@ -1,7 +1,4 @@
-import {
-    useMutation,
-    useQueryClient,
-} from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { reviewProposal } from '../api/reviewProposal'
 import { proposalQueryOptions } from './useProposal'
 import type { Award } from '@/types/awards'
@@ -15,10 +12,18 @@ export function useReviewProposal(
     challenge: Challenge,
 ) {
     const queryClient = useQueryClient()
-    const { queryKey: proposalKey } = proposalQueryOptions(award, challenge, studentId)
+    const { queryKey: proposalKey } = proposalQueryOptions(
+        award,
+        challenge,
+        studentId,
+    )
     const { queryKey: pendingProposalsKey } = usePendingOptions()
-    const { queryKey: challengeKey } = proposalQueryOptions(award, challenge, studentId)
-    
+    const { queryKey: challengeKey } = proposalQueryOptions(
+        award,
+        challenge,
+        studentId,
+    )
+
     return useMutation({
         mutationKey: ['reviewProposal', studentId, award, challenge],
         mutationFn: (data: { notes: string; accepted: boolean }) =>
@@ -26,8 +31,7 @@ export function useReviewProposal(
         onMutate: async (data) => {
             await queryClient.cancelQueries({ queryKey: proposalKey })
             await queryClient.cancelQueries({ queryKey: pendingProposalsKey })
-            const previousProposal =
-                queryClient.getQueryData(proposalKey)
+            const previousProposal = queryClient.getQueryData(proposalKey)
             const previousPendingProposals =
                 queryClient.getQueryData(pendingProposalsKey)
             if (!previousProposal) return
@@ -37,21 +41,18 @@ export function useReviewProposal(
                 data.notes,
             )
             queryClient.setQueryData(proposalKey, newProposal)
-            queryClient.setQueryData(
-                pendingProposalsKey,
-                (oldData) => {
-                    if (!oldData) return oldData
-                    return oldData.filter(
-                        (proposal) =>
-                            !(
-                                proposal.type === 'proposal' &&
-                                proposal.award === award &&
-                                proposal.challenge === challenge &&
-                                proposal.studentId === studentId
-                            ),
-                    )
-                },
-            )
+            queryClient.setQueryData(pendingProposalsKey, (oldData) => {
+                if (!oldData) return oldData
+                return oldData.filter(
+                    (proposal) =>
+                        !(
+                            proposal.type === 'proposal' &&
+                            proposal.award === award &&
+                            proposal.challenge === challenge &&
+                            proposal.studentId === studentId
+                        ),
+                )
+            })
             return { previousProposal, previousPendingProposals }
         },
         onError: (_error, _data, context) => {
@@ -67,7 +68,9 @@ export function useReviewProposal(
         },
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: proposalKey })
-            await queryClient.invalidateQueries({ queryKey: pendingProposalsKey })
+            await queryClient.invalidateQueries({
+                queryKey: pendingProposalsKey,
+            })
             await queryClient.invalidateQueries({ queryKey: challengeKey })
         },
     })

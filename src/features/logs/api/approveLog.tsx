@@ -5,7 +5,7 @@ import { dbApproveLogEntry, dbGetLogEntry } from '@/db/logs.server'
 import { dbGetStudentChallenge } from '@/db/challenges.server'
 
 export const approveLog = createServerFn({ method: 'POST' })
-    .inputValidator(
+    .validator(
         z.object({
             logId: z.uuid(),
             approved: z.boolean(),

@@ -7,9 +7,7 @@ import { Route } from '@/routes/admin/route'
 
 export default function AdminPage() {
     const { admin, users } = Route.useLoaderData()
-    const [selectedUserId, setSelectedUserId] = useState(
-        users[0]?.userId ?? '',
-    )
+    const [selectedUserId, setSelectedUserId] = useState(users[0]?.userId ?? '')
 
     const selectedUser = useMemo(
         () => users.find((user) => user.userId === selectedUserId) ?? null,
@@ -41,7 +39,8 @@ export default function AdminPage() {
                                     Selected user
                                 </h2>
                                 <p className="text-sm text-gray-500">
-                                    Admins can view users within their permitted state.
+                                    Admins can view users within their permitted
+                                    state.
                                 </p>
                             </div>
                         </CardHeader>

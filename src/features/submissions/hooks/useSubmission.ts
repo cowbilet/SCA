@@ -15,8 +15,12 @@ export function useSubmission({
     const queryClient = useQueryClient()
     const { data: user } = useSession()
     const studentId = user?.user.id
-    const { queryKey: challengeKey } = challengeQueryOptions(award, challenge, studentId ?? '')
-    
+    const { queryKey: challengeKey } = challengeQueryOptions(
+        award,
+        challenge,
+        studentId ?? '',
+    )
+
     return useMutation({
         mutationFn: (data: { note: string }) =>
             createSubmission({ data: { ...data, award, challenge } }),

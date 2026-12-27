@@ -4,7 +4,6 @@ import type { Challenge } from '../challenges'
 import { validateChallenge } from '@/types/guards/challenges'
 import { status } from '@/db/schema'
 
-
 export const challengeSchema = z
     .string()
     .refine(
@@ -27,4 +26,4 @@ export const StudentChallengeSchema = z.object({
     stateAssessorNote: z.string().max(1000).nullable(),
     nationalAssessorNote: z.string().max(1000).nullable(),
 })
-    export type StudentChallenge = z.infer<typeof StudentChallengeSchema>
+export type StudentChallenge = z.infer<typeof StudentChallengeSchema>

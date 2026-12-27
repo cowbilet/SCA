@@ -2,7 +2,6 @@ import { createServerFn } from '@tanstack/react-start'
 
 import { z } from 'zod'
 
-
 import {
     dbChangeChallengeStatus,
     dbGetStudentChallenge,
@@ -18,7 +17,7 @@ const createSubmissionSchema = z.object({
     challenge: challengeSchema,
 })
 export const createSubmission = createServerFn({ method: 'POST' })
-    .inputValidator(createSubmissionSchema)
+    .validator(createSubmissionSchema)
     .handler(async ({ data }) => {
         const student = await restrictRoles({ data: ['student'] })
         const { note, award, challenge } = data

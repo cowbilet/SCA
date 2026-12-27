@@ -9,38 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as StudentRouteRouteImport } from './routes/student/route'
-import { Route as AdminRouteRouteImport } from './routes/admin/route'
-import { Route as AdvisorRouteRouteImport } from './routes/$advisor/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as StudentAwardRouteRouteImport } from './routes/student/$award/route'
+import { Route as AdvisorRouteRouteImport } from './routes/$advisor/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as StudentRouteRouteImport } from './routes/student/route'
 import { Route as AdvisorStudentIdRouteRouteImport } from './routes/$advisor/$studentId/route'
+import { Route as StudentAwardRouteRouteImport } from './routes/student/$award/route'
+import { Route as AdvisorStudentIdAwardRouteRouteImport } from './routes/$advisor/$studentId/$award/route'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as StudentAwardIndexRouteImport } from './routes/student/$award/index'
 import { Route as StudentAwardChallengeRouteImport } from './routes/student/$award/$challenge'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as AdvisorStudentIdAwardRouteRouteImport } from './routes/$advisor/$studentId/$award/route'
 import { Route as AdvisorStudentIdAwardChallengeRouteImport } from './routes/$advisor/$studentId/$award/$challenge'
 
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StudentRouteRoute = StudentRouteRouteImport.update({
-  id: '/student',
-  path: '/student',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRouteRoute = AdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdvisorRouteRoute = AdvisorRouteRouteImport.update({
@@ -48,20 +33,46 @@ const AdvisorRouteRoute = AdvisorRouteRouteImport.update({
   path: '/$advisor',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentRouteRoute = StudentRouteRouteImport.update({
+  id: '/student',
+  path: '/student',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvisorStudentIdRouteRoute = AdvisorStudentIdRouteRouteImport.update({
+  id: '/$studentId',
+  path: '/$studentId',
+  getParentRoute: () => AdvisorRouteRoute,
 } as any)
 const StudentAwardRouteRoute = StudentAwardRouteRouteImport.update({
   id: '/$award',
   path: '/$award',
   getParentRoute: () => StudentRouteRoute,
 } as any)
-const AdvisorStudentIdRouteRoute = AdvisorStudentIdRouteRouteImport.update({
-  id: '/$studentId',
-  path: '/$studentId',
-  getParentRoute: () => AdvisorRouteRoute,
+const AdvisorStudentIdAwardRouteRoute =
+  AdvisorStudentIdAwardRouteRouteImport.update({
+    id: '/$award',
+    path: '/$award',
+    getParentRoute: () => AdvisorStudentIdRouteRoute,
+  } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const StudentAwardIndexRoute = StudentAwardIndexRouteImport.update({
   id: '/',
@@ -73,17 +84,6 @@ const StudentAwardChallengeRoute = StudentAwardChallengeRouteImport.update({
   path: '/$challenge',
   getParentRoute: () => StudentAwardRouteRoute,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdvisorStudentIdAwardRouteRoute =
-  AdvisorStudentIdAwardRouteRouteImport.update({
-    id: '/$award',
-    path: '/$award',
-    getParentRoute: () => AdvisorStudentIdRouteRoute,
-  } as any)
 const AdvisorStudentIdAwardChallengeRoute =
   AdvisorStudentIdAwardChallengeRouteImport.update({
     id: '/$challenge',
@@ -195,32 +195,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student': {
-      id: '/student'
-      path: '/student'
-      fullPath: '/student'
-      preLoaderRoute: typeof StudentRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$advisor': {
@@ -230,12 +209,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdvisorRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student': {
+      id: '/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof StudentRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$advisor/$studentId': {
+      id: '/$advisor/$studentId'
+      path: '/$studentId'
+      fullPath: '/$advisor/$studentId'
+      preLoaderRoute: typeof AdvisorStudentIdRouteRouteImport
+      parentRoute: typeof AdvisorRouteRoute
     }
     '/student/$award': {
       id: '/student/$award'
@@ -244,12 +251,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentAwardRouteRouteImport
       parentRoute: typeof StudentRouteRoute
     }
-    '/$advisor/$studentId': {
-      id: '/$advisor/$studentId'
-      path: '/$studentId'
-      fullPath: '/$advisor/$studentId'
-      preLoaderRoute: typeof AdvisorStudentIdRouteRouteImport
-      parentRoute: typeof AdvisorRouteRoute
+    '/$advisor/$studentId/$award': {
+      id: '/$advisor/$studentId/$award'
+      path: '/$award'
+      fullPath: '/$advisor/$studentId/$award'
+      preLoaderRoute: typeof AdvisorStudentIdAwardRouteRouteImport
+      parentRoute: typeof AdvisorStudentIdRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/student/$award/': {
       id: '/student/$award/'
@@ -264,20 +278,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/student/$award/$challenge'
       preLoaderRoute: typeof StudentAwardChallengeRouteImport
       parentRoute: typeof StudentAwardRouteRoute
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$advisor/$studentId/$award': {
-      id: '/$advisor/$studentId/$award'
-      path: '/$award'
-      fullPath: '/$advisor/$studentId/$award'
-      preLoaderRoute: typeof AdvisorStudentIdAwardRouteRouteImport
-      parentRoute: typeof AdvisorStudentIdRouteRoute
     }
     '/$advisor/$studentId/$award/$challenge': {
       id: '/$advisor/$studentId/$award/$challenge'

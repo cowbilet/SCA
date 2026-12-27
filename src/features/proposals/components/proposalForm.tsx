@@ -6,7 +6,6 @@ import { CreateProposalSchema } from '../types/schema/forms'
 import type { FunctionComponent } from 'react'
 import type { Award } from '@/types/awards'
 import type { Challenge } from '@/types/challenges'
-import { getUserByEmail } from '@/api/users/getUserByEmail'
 
 interface ProposalFormProps {
     values?: {
@@ -28,7 +27,7 @@ export default function ProposalForm({
 }: ProposalFormProps) {
     const [submitError, setSubmitError] = useState<string | null>(null)
     const {
-        mutateAsync: createChallenge,
+        mutate: createChallenge,
         isPending,
         isError,
         error,
@@ -42,46 +41,14 @@ export default function ProposalForm({
         },
         validators: {
             onSubmit: CreateProposalSchema,
-            onSubmitAsync: async ({ value }) => {
-                const { mentorEmail } = value
-                // Validate with zod first to ensure it's a valid email format
-                const emailValidation =
-                    CreateProposalSchema.shape.mentorEmail.safeParse(
-                        mentorEmail,
-                    )
-                if (!emailValidation.success) {
-                    return {
-                        fields: {
-                            mentorEmail: {
-                                message: 'Invalid email format',
-                            },
-                        },
-                    }
-                }
-
-                // Check if the email exists in the database
-                try {
-                    // If it does not throw an error, we return undefined to indicate successful validation
-                    await getUserByEmail({ data: { email: mentorEmail } })
-                    return undefined
-                } catch {
-                    return {
-                        fields: {
-                            mentorEmail: {
-                                message: 'No user found with this email',
-                            },
-                        },
-                    }
-                }
-            },
         },
-        onSubmit: async ({ value }) => {
+        onSubmit: ({ value }) => {
             if (!award || !challenge) {
                 setSubmitError('Unable to submit proposal from this page.')
                 return
             }
             setSubmitError(null)
-            await createChallenge(value)
+            createChallenge(value)
         },
     })
     return (
@@ -191,21 +158,6 @@ export default function ProposalForm({
             )}
             {Button && <Button isDisabled={isDisabled} isPending={isPending} />}
         </form>
-    )
-}
-export function ProposalFormButton({ disabled }: { disabled?: boolean }) {
-    return (
-        <button
-            className={clsx(
-                'text-white font-bold py-2 px-4 rounded hover:bg-blue-600 transition',
-                {
-                    'opacity-50 hover:cursor-not-allowed': disabled,
-                },
-            )}
-            disabled={disabled}
-        >
-            {disabled ? 'Proposal Under Review' : 'Edit Proposal'}
-        </button>
     )
 }
 function FormLabel({ children }: { children: React.ReactNode }) {

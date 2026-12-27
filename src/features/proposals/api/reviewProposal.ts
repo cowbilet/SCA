@@ -13,7 +13,7 @@ const submitProposalSchema = z.object({
     accepted: z.boolean(),
 })
 export const reviewProposal = createServerFn()
-    .inputValidator(submitProposalSchema)
+    .validator(submitProposalSchema)
     .handler(
         async ({ data: { award, challenge, studentId, notes, accepted } }) => {
             await restrictRoles({ data: ['assessor', 'mentor'] })

@@ -14,7 +14,7 @@ export default function StudentList() {
     return (
         <div className="w-full h-full flex flex-col p-4 gap-4">
             <p className="text-gray-500 font-semibold">Pending</p>
-                <PendingList />
+            <PendingList />
             <p className="text-gray-500 font-semibold">Students</p>
             <div className="flex flex-col gap-4">
                 {(() => {
@@ -61,5 +61,3 @@ function StudentListItem({ student }: { student: User }) {
         </Link>
     )
 }
-
-
