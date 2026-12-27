@@ -14,13 +14,19 @@ const recordUploadedFileSchema = z.object({
 
 export const recordUploadedFile = createServerFn({ method: 'POST' })
     .validator(recordUploadedFileSchema)
-    .handler(async ({ data }: { data: z.infer<typeof recordUploadedFileSchema> }) => {
-        const logEntry = await dbGetLogEntry(data.logId)
-        const student = await restrictRoles({ data: ['student'] })
+    .handler(
+        async ({
+            data,
+        }: {
+            data: z.infer<typeof recordUploadedFileSchema>
+        }) => {
+            const logEntry = await dbGetLogEntry(data.logId)
+            const student = await restrictRoles({ data: ['student'] })
 
-        if (!logEntry || logEntry.studentId !== student.userId) {
-            throw new Error('Unauthorized')
-        }
+            if (!logEntry || logEntry.studentId !== student.userId) {
+                throw new Error('Unauthorized')
+            }
 
-        return dbAddLogFile(data.logId, data.fileName)
-    })
+            return dbAddLogFile(data.logId, data.fileName)
+        },
+    )

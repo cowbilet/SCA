@@ -1,22 +1,21 @@
 import { useRef } from 'react'
-import { File } from 'lucide-react';
-import { useFiles } from '../hooks/useLogFiles';
-import type { LogEntry } from '@/types/schemas/log';
+import { File } from 'lucide-react'
+import { useFiles } from '../hooks/useLogFiles'
+import type { LogEntry } from '@/types/schemas/log'
 import Dialog, {
     DialogBody,
     DialogFooter,
     DialogHeader,
 } from '@/components/dialog'
 
-
-export function ViewFiles({log}: {log: LogEntry}) {
+export function ViewFiles({ log }: { log: LogEntry }) {
     if (log.files.length === 0) {
         return null
     }
     return <ViewFilesDialog log={log} />
 }
 
-function ViewFilesDialog({log}: {log: LogEntry}) {
+function ViewFilesDialog({ log }: { log: LogEntry }) {
     const modalRef = useRef<HTMLDialogElement>(null)
     const { data: files } = useFiles(log.award, log.challenge, log.logId, true)
     return (
@@ -34,7 +33,7 @@ function ViewFilesDialog({log}: {log: LogEntry}) {
             <DialogHeader>
                 <h2 className="text-lg font-semibold">View Files</h2>
             </DialogHeader>
-            <DialogBody className='flex-col flex'>
+            <DialogBody className="flex-col flex">
                 {files?.map((file) => (
                     <a
                         key={file}
@@ -43,7 +42,7 @@ function ViewFilesDialog({log}: {log: LogEntry}) {
                         rel="noopener noreferrer"
                     >
                         <File className="w-4 h-4 inline mr-2" />
-                        {file.split('/').slice(-1)[0].split("?")[0]}
+                        {file.split('/').slice(-1)[0].split('?')[0]}
                     </a>
                 ))}
             </DialogBody>

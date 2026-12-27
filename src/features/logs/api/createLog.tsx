@@ -22,7 +22,7 @@ export const createLog = createServerFn({ method: 'POST' })
         const proposalData = await dbGetProposal(
             student.userId,
             award,
-            challenge
+            challenge,
         )
         if (!proposalData || proposalData.status !== 'completed') {
             throw new Error("You don't have a proposal for this challenge")

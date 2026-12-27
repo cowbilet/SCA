@@ -15,9 +15,15 @@ type UploadFilesForLogInput = {
     logId: string
 }
 
-async function uploadFile({ file, logId }: UploadFileInput, award: Award, challenge: Challenge) {
+async function uploadFile(
+    { file, logId }: UploadFileInput,
+    award: Award,
+    challenge: Challenge,
+) {
     const fileName = file.name
-    const url = await getFileUploadURL({ data: { award, challenge, fileName, logId } })
+    const url = await getFileUploadURL({
+        data: { award, challenge, fileName, logId },
+    })
     const response = await fetch(url, {
         method: 'PUT',
         headers: {

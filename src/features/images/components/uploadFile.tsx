@@ -1,8 +1,5 @@
 import clsx from 'clsx'
-import {
-    forwardRef,
-    useId,
-} from 'react'
+import { forwardRef, useId } from 'react'
 import { allowedFileTypes } from '../types/file'
 import type { ChangeEvent, ComponentPropsWithoutRef } from 'react'
 

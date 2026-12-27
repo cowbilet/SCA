@@ -2,9 +2,8 @@ import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useCreateLogEntry } from '../../../../hooks/useCreateLogEntry'
 import ActivityForm from './activityForm'
-import type {ComponentProps} from 'react';
+import type { ComponentProps } from 'react'
 import { UploadFile } from '@/features/images/components/uploadFile'
-
 
 export default function CreateActivityForm({
     onSubmit,
@@ -33,7 +32,10 @@ export default function CreateActivityForm({
                 }}
                 {...props}
             >
-                <UploadFile files={selectedFiles} onFilesChange={setSelectedFiles} />
+                <UploadFile
+                    files={selectedFiles}
+                    onFilesChange={setSelectedFiles}
+                />
             </ActivityForm>
         </>
     )

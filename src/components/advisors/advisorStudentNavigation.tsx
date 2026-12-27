@@ -12,12 +12,18 @@ export default function AdvisorStudentNavigation() {
 
     const isAwardPage = useMemo(() => {
         const pathParts = location.pathname.split('/')
-        return pathParts.length >= 4 && ['bronze', 'silver', 'gold'].includes(pathParts[3])
+        return (
+            pathParts.length >= 4 &&
+            ['bronze', 'silver', 'gold'].includes(pathParts[3])
+        )
     }, [location.pathname])
 
     const currentAward = useMemo(() => {
         const pathParts = location.pathname.split('/')
-        if (pathParts.length >= 4 && ['bronze', 'silver', 'gold'].includes(pathParts[3])) {
+        if (
+            pathParts.length >= 4 &&
+            ['bronze', 'silver', 'gold'].includes(pathParts[3])
+        ) {
             return pathParts[3] as Award
         }
         return undefined
@@ -34,9 +40,11 @@ export default function AdvisorStudentNavigation() {
                 silver: [],
                 gold: [],
             }
-            studentChallenges.forEach(({ award: awardTier, challenges: challenge }) => {
-                awards[awardTier].push(challenge)
-            })
+            studentChallenges.forEach(
+                ({ award: awardTier, challenges: challenge }) => {
+                    awards[awardTier].push(challenge)
+                },
+            )
             setAvailableAwards(awards)
         }
     }, [studentChallenges])
@@ -84,40 +92,55 @@ export default function AdvisorStudentNavigation() {
                 <AwardLink
                     link={{
                         to: '/$advisor/$studentId/$award/$challenge',
-                        params: { award: currentAward!, challenge: 'relationships' },
+                        params: {
+                            award: currentAward!,
+                            challenge: 'relationships',
+                        },
                         activeProps: { className: 'relationships' },
                     }}
                     name="Relationships"
                     disable={
                         !isAwardPage ||
                         !currentAward ||
-                        !availableNavigation?.[currentAward].includes('relationships')
+                        !availableNavigation?.[currentAward].includes(
+                            'relationships',
+                        )
                     }
                 />
                 <AwardLink
                     link={{
                         to: '/$advisor/$studentId/$award/$challenge',
-                        params: { award: currentAward!, challenge: 'challenge' },
+                        params: {
+                            award: currentAward!,
+                            challenge: 'challenge',
+                        },
                         activeProps: { className: 'challenge' },
                     }}
                     name="Challenge"
                     disable={
                         !isAwardPage ||
                         !currentAward ||
-                        !availableNavigation?.[currentAward].includes('challenge')
+                        !availableNavigation?.[currentAward].includes(
+                            'challenge',
+                        )
                     }
                 />
                 <AwardLink
                     link={{
                         to: '/$advisor/$studentId/$award/$challenge',
-                        params: { award: currentAward!, challenge: 'community' },
+                        params: {
+                            award: currentAward!,
+                            challenge: 'community',
+                        },
                         activeProps: { className: 'community' },
                     }}
                     name="Community"
                     disable={
                         !isAwardPage ||
                         !currentAward ||
-                        !availableNavigation?.[currentAward].includes('community')
+                        !availableNavigation?.[currentAward].includes(
+                            'community',
+                        )
                     }
                 />
                 <AwardLink

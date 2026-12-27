@@ -11,9 +11,24 @@ export function useApproveLog(
     studentId: string,
 ) {
     const queryClient = useQueryClient()
-    const { queryKey: pendingLogsKey } = logsQueryOptions(award, challenge, studentId, 'pending')
-    const { queryKey: approvedKey } = logsQueryOptions(award, challenge, studentId, 'approved')
-    const { queryKey: rejectedKey } = logsQueryOptions(award, challenge, studentId, 'rejected')
+    const { queryKey: pendingLogsKey } = logsQueryOptions(
+        award,
+        challenge,
+        studentId,
+        'pending',
+    )
+    const { queryKey: approvedKey } = logsQueryOptions(
+        award,
+        challenge,
+        studentId,
+        'approved',
+    )
+    const { queryKey: rejectedKey } = logsQueryOptions(
+        award,
+        challenge,
+        studentId,
+        'rejected',
+    )
     return useMutation({
         mutationFn: async ({
             approved,
@@ -23,9 +38,7 @@ export function useApproveLog(
             feedback?: string
         }) => approveLog({ data: { logId, approved, feedback } }),
         onMutate: ({ approved, feedback }) => {
-            const logs = queryClient.getQueryData(
-                pendingLogsKey,
-            )
+            const logs = queryClient.getQueryData(pendingLogsKey)
             if (!logs) return
             const logIndex = logs.findIndex((log) => log.logId === logId)
             if (logIndex === -1) return
@@ -37,9 +50,7 @@ export function useApproveLog(
             ])
             // Add the log to the appropriate approved/rejected query
             const targetQueryKey = approved ? approvedKey : rejectedKey
-            const targetLogs = queryClient.getQueryData(
-                targetQueryKey,
-            )
+            const targetLogs = queryClient.getQueryData(targetQueryKey)
             if (targetLogs) {
                 queryClient.setQueryData(targetQueryKey, [
                     ...targetLogs,

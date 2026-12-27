@@ -4,7 +4,7 @@ import { Check, X } from 'lucide-react'
 import { useLogs } from '../../hooks/useLogs'
 import { useApproveLog } from '../../hooks/useApproveLog'
 import type { LogEntry } from '@/types/schemas/log'
-import { ViewFiles } from "@/features/images/components/viewFiles"
+import { ViewFiles } from '@/features/images/components/viewFiles'
 import { LogEntryScaffold } from '@/features/logs/components/activityLogs'
 
 export function AdvisorLogEntries({

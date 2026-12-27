@@ -35,7 +35,9 @@ export default function AdminUserList({
                             <p className="text-sm font-semibold text-gray-900">
                                 {user.name}
                             </p>
-                            <p className="text-xs text-gray-500">{user.email}</p>
+                            <p className="text-xs text-gray-500">
+                                {user.email}
+                            </p>
                             <p className="text-xs text-gray-500">
                                 {user.role} · {user.state}
                             </p>

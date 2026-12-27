@@ -21,10 +21,14 @@ export const editLog = createServerFn({ method: 'POST' })
         }
         await restrictToSelf({ data: log.studentId })
         if (log.approved) {
-            throw new Error('Cannot edit a log entry that has already been accepted')
+            throw new Error(
+                'Cannot edit a log entry that has already been accepted',
+            )
         }
         if (log.approved === null && approved !== undefined) {
-            throw new Error('Cannot change the approval status of a pending log entry')
+            throw new Error(
+                'Cannot change the approval status of a pending log entry',
+            )
         }
         if (log.approved === false && approved) {
             throw new Error('Cannot change a rejected log entry to approved')

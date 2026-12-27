@@ -1,4 +1,4 @@
-import type { Award, SubmissionState  } from '@/types/awards'
+import type { Award, SubmissionState } from '@/types/awards'
 
 export function validateStatusTransition(
     currentStatus: SubmissionState,
@@ -77,8 +77,12 @@ export function validateStatusTransition(
     if (
         (nextStatus === 'rejected national assessor' ||
             nextStatus === 'completed') &&
-        !data.nationalAssessorId
-        && !(nextStatus === 'completed' && data.award !== 'gold' && data.stateAssessorId)
+        !data.nationalAssessorId &&
+        !(
+            nextStatus === 'completed' &&
+            data.award !== 'gold' &&
+            data.stateAssessorId
+        )
     ) {
         throw new Error('National assessor ID is required for this decision')
     }

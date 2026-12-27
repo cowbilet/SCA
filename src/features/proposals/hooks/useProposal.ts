@@ -15,7 +15,6 @@ export function proposalQueryOptions(
             getUserProposal({ data: { award, challenge, studentId } }),
         enabled,
     })
-
 }
 export function useProposal(
     award: Award,

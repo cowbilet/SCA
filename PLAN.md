@@ -3,7 +3,8 @@
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
 - Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668`, `91357f1`),
-  1.6 (`3b4c0a0` and the commit after it). Next: 1.7, on this same branch.
+  1.6 (`3b4c0a0`, `3ca8fba`), 1.7 (the commit after it). Next: 1.8, on this same branch, which needs its chunk plan
+  agreed first.
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
   on `localhost:5432`, and the Docker Compose one. Ask before wiping any. (Heroku is no longer used.)
 
@@ -57,7 +58,7 @@ Files are kebab-case. `src/api`, `src/hooks`, `src/db`, `src/types`, `src/utils`
   `.inputValidator()` renamed to `.validator()`.
 - 1.6 better-auth alone. First stop people making themselves admin or assessor, through signup or `/update-user`. Then
   update it and test login and signup. Admins and assessors are created directly in the database until 1.9.
-- 1.7 Format everything with Prettier in one commit (41 files don't match the rules today).
+- 1.7 Format everything with Prettier in one commit, except Markdown and the generated `routeTree.gen.ts`.
 - 1.8 GitHub check on every push: types, lint, formatting and build.
 - 1.9 Seed script with a student, a mentor and both kinds of assessor. `pnpm db:seed` points to a missing file today.
 

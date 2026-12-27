@@ -10,9 +10,10 @@ export const challengeQueryOptions = (
 ) =>
     queryOptions({
         queryKey: ['challenges', award, challenge, studentId],
-        queryFn: () => getUserChallenge({ data: { award, challenge, studentId } }),
+        queryFn: () =>
+            getUserChallenge({ data: { award, challenge, studentId } }),
     })
-    
+
 export function useChallenge(
     award: Award,
     challenge: Challenge,

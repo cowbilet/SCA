@@ -2,11 +2,9 @@ import { and, eq, isNull, not } from 'drizzle-orm/sql/expressions/conditions'
 import { sql } from 'drizzle-orm/sql/sql'
 import { db } from './index.server'
 
-import { challengeProposals, logs, studentChallenge, users  } from './schema'
+import { challengeProposals, logs, studentChallenge, users } from './schema'
 
-export async function dbGetMentorPending(
-    mentorId: string,
-){
+export async function dbGetMentorPending(mentorId: string) {
     const pendingProposals = await db
         .select({
             award: challengeProposals.award,
@@ -43,11 +41,14 @@ export async function dbGetMentorPending(
             type: sql<'log'>`'log'`,
         })
         .from(logs)
-        .innerJoin(studentChallenge, and(
-            eq(logs.studentId, studentChallenge.studentId),
-            eq(logs.award, studentChallenge.award),
-            eq(logs.challenge, studentChallenge.challenge),
-        ))
+        .innerJoin(
+            studentChallenge,
+            and(
+                eq(logs.studentId, studentChallenge.studentId),
+                eq(logs.award, studentChallenge.award),
+                eq(logs.challenge, studentChallenge.challenge),
+            ),
+        )
         .where(
             and(
                 eq(studentChallenge.mentorId, mentorId),
