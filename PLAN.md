@@ -2,7 +2,9 @@
 
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
-- Done: 1.1. Next: 1.2, which needs its chunk plan agreed first.
+- Done: 1.1, 1.2 (`08bded8`), 1.3 (the commit after it). Next: 1.4, which needs its chunk plan agreed first.
+- Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
+  on `localhost:5432`, the Docker Compose one, and Heroku's if that app is still in use. Ask before wiping any.
 
 ## Agreed decisions
 - No new features: only fix jank, and simplify where possible.
@@ -213,4 +215,4 @@ Build one only when at least two screens use it, and keep its options few.
 - Logging out (there is no way to today), withdrawing a proposal, live updates from other people, upload progress.
 
 ## Open questions
-- None. Waiting for "start 1.1".
+- Is the Heroku app still in use? If so, its database needs recreating too (see State).

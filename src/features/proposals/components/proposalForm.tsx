@@ -160,21 +160,6 @@ export default function ProposalForm({
         </form>
     )
 }
-export function ProposalFormButton({ disabled }: { disabled?: boolean }) {
-    return (
-        <button
-            className={clsx(
-                'text-white font-bold py-2 px-4 rounded hover:bg-blue-600 transition',
-                {
-                    'opacity-50 hover:cursor-not-allowed': disabled,
-                },
-            )}
-            disabled={disabled}
-        >
-            {disabled ? 'Proposal Under Review' : 'Edit Proposal'}
-        </button>
-    )
-}
 function FormLabel({ children }: { children: React.ReactNode }) {
     return <label className="text-gray-600 text-base mb-1">{children}*</label>
 }

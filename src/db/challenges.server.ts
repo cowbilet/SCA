@@ -6,20 +6,6 @@ import type { Challenge } from '@/types/challenges'
 import { validateStatusTransition } from '@/utils/server/state.server'
 import { studentChallenge } from '@/db/schema'
 
-export async function dbGetUserAwardChallenges(
-    userId: string,
-    award: Award,
-): Promise<Array<StudentChallenge>> {
-    return await db
-        .select()
-        .from(studentChallenge)
-        .where(
-            and(
-                eq(studentChallenge.studentId, userId),
-                eq(studentChallenge.award, award),
-            ),
-        )
-}
 export async function dbGetStudentChallenge(
     userId: string,
     award: Award,
@@ -41,9 +27,6 @@ export async function dbGetStudentChallenge(
     }
 
     return results[0]
-}
-export function dbGetAllChallenges() {
-    return db.select().from(studentChallenge).as('challenges')
 }
 export async function dbCreateUserChallenge(
     studentId: string,

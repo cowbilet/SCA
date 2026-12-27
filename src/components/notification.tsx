@@ -34,16 +34,3 @@ export function NotificationBody({
         </div>
     )
 }
-export function NotificationFooter({
-    className,
-    ...props
-}: HTMLAttributes<HTMLDivElement>) {
-    return (
-        <div
-            className={clsx('flex items-center gap-4 mt-4', className)}
-            {...props}
-        >
-            {props.children}
-        </div>
-    )
-}

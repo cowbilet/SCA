@@ -1,32 +1,5 @@
 import type { Award, SubmissionState  } from '@/types/awards'
 
-export function determineState<
-    T extends {
-        accepted: boolean | null
-        stateAssessorNote?: string
-        nationalAssessorNote?: string
-        mentorNote?: string
-    },
->(activity: T): SubmissionState {
-    if (activity.accepted === null) {
-        if (activity.nationalAssessorNote) {
-            return 'pending national assessor'
-        }
-        if (activity.stateAssessorNote) {
-            return 'pending state assessor'
-        }
-        return 'pending mentor'
-    } else if (activity.accepted === false) {
-        if (!activity.stateAssessorNote && !activity.nationalAssessorNote) {
-            return 'rejected mentor'
-        }
-        if (activity.nationalAssessorNote) {
-            return 'rejected national assessor'
-        }
-        return 'rejected state assessor'
-    }
-    return 'completed'
-}
 export function validateStatusTransition(
     currentStatus: SubmissionState,
     requestedStatus: SubmissionState,
