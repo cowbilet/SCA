@@ -2,8 +2,8 @@
 
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
-- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (the commit after it). Next: 1.5, which needs its chunk plan agreed
-  first.
+- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). Now: 1.5, on this same branch. Its first commit is
+  the updates outside TanStack; next is TanStack with Vite 8 and Nitro 3 (plan agreed, see 1.5).
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
   on `localhost:5432`, the Docker Compose one, and Heroku's if that app is still in use. Ask before wiping any.
 
@@ -51,7 +51,10 @@ Files are kebab-case. `src/api`, `src/hooks`, `src/db`, `src/types`, `src/utils`
 - 1.4 Remove unused packages: `vitest`, `jsdom` and the `test` script, `web-vitals`, `vite-plugin-svgr`,
   `eslint-plugin-react`, the testing-library packages, `@tanstack/router-plugin` and `nitro` (the v3 beta). The build
   still uses Nitro 2, through `@tanstack/nitro-v2-vite-plugin`. `tsx` stays for the seed script in 1.9.
-- 1.5 Minor updates: TanStack, then the rest.
+- 1.5 Updates, in two commits. First the minor ones outside TanStack and better-auth. Then these together, because new
+  TanStack Start requires Vite 8 and Vite 8 breaks the Nitro 2 build: TanStack, `vite` 8, `@vitejs/plugin-react` 6,
+  `@tanstack/devtools-vite` 0.8, `nitro` 3 (exact version) in place of `@tanstack/nitro-v2-vite-plugin`, and
+  `.inputValidator()` renamed to `.validator()`.
 - 1.6 better-auth alone. Test login and signup, and whether the API lets someone sign up as an admin.
 - 1.7 Format everything with Prettier in one commit (41 files don't match the rules today).
 - 1.8 GitHub check on every push: types, lint, formatting and build.
@@ -205,7 +208,7 @@ Build one only when at least two screens use it, and keep its options few.
 - 6.1 Drop the duplicate columns in one migration, once nothing uses them: `accepted` (both tables), the proposal's
   `mentorId`, `assessors.state` and `logs.evidence`. There is no real data, so no backup is needed.
 - 6.2 Student, mentor and assessor flows in a browser on a throwaway Postgres, with a slowed network and failed saves.
-- 6.3 Major updates, one tool per commit, repeating 6.2 after the last. `@types/node` follows the Dockerfile's Node.
+- 6.3 Remaining major updates (Vite is done in 1.5), one tool per commit, repeating 6.2 after the last. `@types/node` follows the Dockerfile's Node.
 
 ## Differences from the structure doc
 - **Loaders start loading but don't wait.** The doc's example holds the page until data arrives, which is the delay we are
