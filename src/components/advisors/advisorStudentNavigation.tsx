@@ -1,5 +1,5 @@
 import { Link, useLocation, useParams } from '@tanstack/react-router'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { ActiveLinkOptions } from '@tanstack/react-router'
 import type { Award } from '@/types/awards'
 import type { Challenge } from '@/types/challenges'
@@ -9,14 +9,6 @@ export default function AdvisorStudentNavigation() {
     const { studentId } = useParams({ from: '/$advisor/$studentId' })
     const location = useLocation()
     const { data: studentChallenges } = useStudentChallenges(studentId)
-
-    const isAwardPage = useMemo(() => {
-        const pathParts = location.pathname.split('/')
-        return (
-            pathParts.length >= 4 &&
-            ['bronze', 'silver', 'gold'].includes(pathParts[3])
-        )
-    }, [location.pathname])
 
     const currentAward = useMemo(() => {
         const pathParts = location.pathname.split('/')
@@ -29,30 +21,13 @@ export default function AdvisorStudentNavigation() {
         return undefined
     }, [location.pathname])
 
-    const [availableNavigation, setAvailableAwards] = useState<Record<
-        Award,
-        Array<Challenge>
-    > | null>(null)
-    useMemo(() => {
-        if (studentChallenges) {
-            const awards: Record<Award, Array<Challenge>> = {
-                bronze: [],
-                silver: [],
-                gold: [],
-            }
-            studentChallenges.forEach(
-                ({ award: awardTier, challenges: challenge }) => {
-                    awards[awardTier].push(challenge)
-                },
-            )
-            setAvailableAwards(awards)
-        }
-    }, [studentChallenges])
-    const availableAwards = availableNavigation
-        ? Object.keys(availableNavigation).filter(
-              (awardKey) => availableNavigation[awardKey as Award].length > 0,
-          )
-        : []
+    const isAvailable = (award: Award, challenge?: Challenge) =>
+        studentChallenges?.some(
+            (row) =>
+                row.award === award &&
+                (!challenge || row.challenges === challenge),
+        ) ?? false
+
     return (
         <div className="flex flex-col gap-4 w-full p-4 drop-shadow-2xl">
             <div className="flex flex-row gap-2">
@@ -65,7 +40,7 @@ export default function AdvisorStudentNavigation() {
                         },
                     }}
                     name="Bronze"
-                    disable={!availableAwards.includes('bronze')}
+                    disable={!isAvailable('bronze')}
                 />
                 <AwardLink
                     link={{
@@ -76,7 +51,7 @@ export default function AdvisorStudentNavigation() {
                         },
                     }}
                     name="Silver"
-                    disable={!availableAwards.includes('silver')}
+                    disable={!isAvailable('silver')}
                 />
                 <AwardLink
                     link={{
@@ -85,7 +60,7 @@ export default function AdvisorStudentNavigation() {
                         activeProps: { className: 'gold text-white border-0!' },
                     }}
                     name="Gold"
-                    disable={!availableAwards.includes('gold')}
+                    disable={!isAvailable('gold')}
                 />
             </div>
             <div className="flex flex-row gap-2">
@@ -100,11 +75,8 @@ export default function AdvisorStudentNavigation() {
                     }}
                     name="Relationships"
                     disable={
-                        !isAwardPage ||
                         !currentAward ||
-                        !availableNavigation?.[currentAward].includes(
-                            'relationships',
-                        )
+                        !isAvailable(currentAward, 'relationships')
                     }
                 />
                 <AwardLink
@@ -118,11 +90,7 @@ export default function AdvisorStudentNavigation() {
                     }}
                     name="Challenge"
                     disable={
-                        !isAwardPage ||
-                        !currentAward ||
-                        !availableNavigation?.[currentAward].includes(
-                            'challenge',
-                        )
+                        !currentAward || !isAvailable(currentAward, 'challenge')
                     }
                 />
                 <AwardLink
@@ -136,11 +104,7 @@ export default function AdvisorStudentNavigation() {
                     }}
                     name="Community"
                     disable={
-                        !isAwardPage ||
-                        !currentAward ||
-                        !availableNavigation?.[currentAward].includes(
-                            'community',
-                        )
+                        !currentAward || !isAvailable(currentAward, 'community')
                     }
                 />
                 <AwardLink
@@ -151,9 +115,7 @@ export default function AdvisorStudentNavigation() {
                     }}
                     name="Service"
                     disable={
-                        !isAwardPage ||
-                        !currentAward ||
-                        !availableNavigation?.[currentAward].includes('service')
+                        !currentAward || !isAvailable(currentAward, 'service')
                     }
                 />
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import clsx from 'clsx'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
@@ -11,14 +11,11 @@ export default function Dialog({
     className,
     ...props
 }: {
-    ref?: React.RefObject<HTMLDialogElement | null>
+    ref: React.RefObject<HTMLDialogElement | null>
     trigger: (setIsOpen: Dispatch<SetStateAction<boolean>>) => React.ReactNode
     children: React.ReactNode
 } & HTMLAttributes<HTMLDialogElement>) {
     const [isOpen, setIsOpen] = useState(false)
-    if (!ref) {
-        ref = useRef<HTMLDialogElement>(null)
-    }
     const handleClick = (event: React.MouseEvent<HTMLDialogElement>) => {
         const dialog = event.currentTarget
         const rect = dialog.getBoundingClientRect()
@@ -42,7 +39,7 @@ export default function Dialog({
         } else if (!isOpen && modal.open) {
             modal.close()
         }
-    }, [isOpen])
+    }, [isOpen, ref])
     return (
         <div>
             {trigger(setIsOpen)}

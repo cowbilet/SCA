@@ -46,6 +46,7 @@
     "devDependencies": {
         "@tanstack/devtools-vite": "^0.8.8",
         "@tanstack/eslint-config": "^0.3.4",
+        "@tanstack/eslint-plugin-query": "^5.108.10",
         "@tanstack/eslint-plugin-router": "^1.163.1",
         "@types/node": "^22.20.8",
         "@types/pg": "^8.23.1",
@@ -54,6 +55,7 @@
         "@vitejs/plugin-react": "^6.4.0",
         "dotenv": "^16.6.1",
         "eslint": "^9.39.5",
+        "eslint-plugin-react-hooks": "^7.1.1",
         "prettier": "^3.10.3",
         "tsx": "^4.23.16",
         "typescript": "^5.9.3",

@@ -3,8 +3,8 @@
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
 - Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668`, `91357f1`),
-  1.6 (`3b4c0a0`, `3ca8fba`), 1.7 (`8f12b25`). Now: 1.8, on this same branch. Its first commit fixes the
-  shared cache key; next is the two lint plugins (plan agreed).
+  1.6 (`3b4c0a0`, `3ca8fba`), 1.7 (`8f12b25`). 1.8 (`7188c0b` and the commit after it). Next: 1.9, on this
+  same branch, which needs its chunk plan agreed first.
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
   on `localhost:5432`, and the Docker Compose one. Ask before wiping any. (Heroku is no longer used.)
 
@@ -188,7 +188,7 @@ Done with the screen it belongs to.
 | Log state worked out from `approved` separately in eight files | One `logStatus(log)` |
 | Dashboards nest two long switches | One `getStage(proposal, challenge)`, then one view per stage |
 | The user's role comes from the URL, the session hook and the route | The route's user only |
-| Advisor nav sets state inside `useMemo` and splits the URL by hand | Worked out from the live query and route params |
+| Advisor nav splits the URL by hand | Worked out from the route params |
 | `Dialog` tracks open in React, in the browser's dialog and through a ref | One source: React state |
 | `FeedbackForm` saves the decision in state just before submitting | Each button submits its own decision |
 | Forms keep their own error state beside the save's error | One error, from the save |
