@@ -51,14 +51,6 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 
 The app listens on port `3000` and the database is available on the default Postgres port `5432`.
 
-## Testing
-
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
-
-```bash
-pnpm test
-```
-
 ## Styling
 
 This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.

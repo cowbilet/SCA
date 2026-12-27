@@ -2,7 +2,8 @@
 
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
-- Done: 1.1, 1.2 (`08bded8`), 1.3 (the commit after it). Next: 1.4, which needs its chunk plan agreed first.
+- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (the commit after it). Next: 1.5, which needs its chunk plan agreed
+  first.
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
   on `localhost:5432`, the Docker Compose one, and Heroku's if that app is still in use. Ask before wiping any.
 
@@ -47,8 +48,9 @@ Files are kebab-case. `src/api`, `src/hooks`, `src/db`, `src/types`, `src/utils`
   missing `0001` snapshot. Local databases are recreated once; ask before wiping one.
 - 1.3 Delete dead code before anything moves: `ViewProposal`, `withdrawProposal`, `determineState`, `ProposalFormButton`,
   `NotificationFooter`, `ReviewProposalFeedbackSchema`, and four unused functions in `src/db`.
-- 1.4 Remove unused packages: `vitest`, `jsdom` and the `test` script, `web-vitals`, `vite-plugin-svgr`, `eslint-plugin-react`, the testing-library packages, and
-  `nitro` if the build works without it.
+- 1.4 Remove unused packages: `vitest`, `jsdom` and the `test` script, `web-vitals`, `vite-plugin-svgr`,
+  `eslint-plugin-react`, the testing-library packages, `@tanstack/router-plugin` and `nitro` (the v3 beta). The build
+  still uses Nitro 2, through `@tanstack/nitro-v2-vite-plugin`. `tsx` stays for the seed script in 1.9.
 - 1.5 Minor updates: TanStack, then the rest.
 - 1.6 better-auth alone. Test login and signup, and whether the API lets someone sign up as an admin.
 - 1.7 Format everything with Prettier in one commit (41 files don't match the rules today).
