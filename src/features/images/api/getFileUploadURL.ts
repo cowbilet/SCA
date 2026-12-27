@@ -5,7 +5,6 @@ import { z } from 'zod'
 import { allowedFileTypes } from '../types/file'
 import { PublicS3Client } from './index.server'
 
-import type { AllowedFileTypes } from '../types/file'
 import { restrictRoles } from '@/utils/auth'
 import { dbGetLogEntry } from '@/db/logs.server'
 import { awardSchema } from '@/types/schemas/award'

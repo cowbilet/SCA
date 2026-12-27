@@ -1,10 +1,10 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import { db } from '@/db/index.server'
 import 'dotenv/config'
 // import { location, role } from "@/db/schema.server";
 import { publicSignupRoles } from '@/types/schemas/auth'
-import { tanstackStartCookies } from 'better-auth/tanstack-start'
 
 export const auth = betterAuth({
     secret: process.env.BETTER_AUTH_SECRET!,

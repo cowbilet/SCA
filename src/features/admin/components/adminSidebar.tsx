@@ -1,7 +1,7 @@
+import AdminUserList from './adminUserList'
+import type { User } from '@/types/schemas/users'
 import SidebarShell from '@/components/sidebarShell'
 import { H1Title } from '@/components/titles'
-import type { User } from '@/types/schemas/users'
-import AdminUserList from './adminUserList'
 
 export default function AdminSidebar({
     admin,
