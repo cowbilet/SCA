@@ -4,7 +4,7 @@ import { restrictToSelf } from '@/utils/auth'
 import { dbEditLogEntry, dbGetLogEntry } from '@/db/logs.server'
 
 export const editLog = createServerFn({ method: 'POST' })
-    .inputValidator(
+    .validator(
         z.object({
             logId: z.uuid(),
             description: z.string().min(1),

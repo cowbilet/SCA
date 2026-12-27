@@ -16,7 +16,7 @@ const getPresignedURLSchema = z.object({
     challenge: challengeSchema,
     logId: z.uuid(),
 })
-export const getFiles = createServerFn({ method: 'GET' }).inputValidator(getPresignedURLSchema).handler(
+export const getFiles = createServerFn({ method: 'GET' }).validator(getPresignedURLSchema).handler(
     async ({ data }: { data: z.infer<typeof getPresignedURLSchema> }): Promise<Array<string>> => {
         const logEntry = await dbGetLogEntry(data.logId)
         if (!logEntry) {

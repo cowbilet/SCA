@@ -8,7 +8,7 @@ import { futureDate } from '@/types/schemas/log'
 import { dbGetProposal } from '@/db/proposals.server'
 
 export const createLog = createServerFn({ method: 'POST' })
-    .inputValidator(
+    .validator(
         z.object({
             award: awardSchema,
             challenge: challengeSchema,

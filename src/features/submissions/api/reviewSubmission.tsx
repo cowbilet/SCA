@@ -16,7 +16,7 @@ const reviewSubmissionSchema = z.object({
 })
 // TODO: Make the review more generic for the proposal and stuff
 export const reviewSubmission = createServerFn()
-    .inputValidator(reviewSubmissionSchema)
+    .validator(reviewSubmissionSchema)
     .handler(
         async ({ data: { award, challenge, studentId, notes, accepted } }) => {
             await restrictRoles({ data: ['assessor', 'mentor'] })

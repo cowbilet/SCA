@@ -13,7 +13,7 @@ const recordUploadedFileSchema = z.object({
 })
 
 export const recordUploadedFile = createServerFn({ method: 'POST' })
-    .inputValidator(recordUploadedFileSchema)
+    .validator(recordUploadedFileSchema)
     .handler(async ({ data }: { data: z.infer<typeof recordUploadedFileSchema> }) => {
         const logEntry = await dbGetLogEntry(data.logId)
         const student = await restrictRoles({ data: ['student'] })

@@ -7,7 +7,7 @@ import { challengeSchema } from '@/types/schemas/challenges'
 import { dbGetStudentAwardLogs } from '@/db/logs.server'
 
 export const getUserLogs = createServerFn({ method: 'GET' })
-    .inputValidator(
+    .validator(
         z.object({
             award: awardSchema,
             challenge: challengeSchema,

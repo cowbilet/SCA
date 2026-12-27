@@ -2,8 +2,8 @@
 
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
-- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). Now: 1.5, on this same branch. Its first commit is
-  the updates outside TanStack; next is TanStack with Vite 8 and Nitro 3 (plan agreed, see 1.5).
+- Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668` and the commit after
+  it). Next: 1.6, on this same branch, which needs its chunk plan agreed first.
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
   on `localhost:5432`, the Docker Compose one, and Heroku's if that app is still in use. Ask before wiping any.
 
@@ -50,7 +50,7 @@ Files are kebab-case. `src/api`, `src/hooks`, `src/db`, `src/types`, `src/utils`
   `NotificationFooter`, `ReviewProposalFeedbackSchema`, and four unused functions in `src/db`.
 - 1.4 Remove unused packages: `vitest`, `jsdom` and the `test` script, `web-vitals`, `vite-plugin-svgr`,
   `eslint-plugin-react`, the testing-library packages, `@tanstack/router-plugin` and `nitro` (the v3 beta). The build
-  still uses Nitro 2, through `@tanstack/nitro-v2-vite-plugin`. `tsx` stays for the seed script in 1.9.
+  still used Nitro 2, through `@tanstack/nitro-v2-vite-plugin`, until 1.5. `tsx` stays for the seed script in 1.9.
 - 1.5 Updates, in two commits. First the minor ones outside TanStack and better-auth. Then these together, because new
   TanStack Start requires Vite 8 and Vite 8 breaks the Nitro 2 build: TanStack, `vite` 8, `@vitejs/plugin-react` 6,
   `@tanstack/devtools-vite` 0.8, `nitro` 3 (exact version) in place of `@tanstack/nitro-v2-vite-plugin`, and

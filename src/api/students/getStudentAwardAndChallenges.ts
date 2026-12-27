@@ -7,7 +7,7 @@ const getStudentAwardAndChallengesSchema = z.object({
     studentId: z.uuid(),
 })
 export const getStudentAwardAndChallenges = createServerFn()
-    .inputValidator(getStudentAwardAndChallengesSchema)
+    .validator(getStudentAwardAndChallengesSchema)
     .handler(async ({ data: { studentId } }) => {
         await restrictStudentData({ data: studentId })
         return dbGetStudentAwardsAndChallenges(studentId)

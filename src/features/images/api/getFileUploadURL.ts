@@ -17,7 +17,7 @@ const getPresignedURLSchema = z.object({
     logId: z.uuid(),
     fileName: z.string(),
 })
-export const getFileUploadURL = createServerFn({ method: 'GET' }).inputValidator(getPresignedURLSchema).handler(
+export const getFileUploadURL = createServerFn({ method: 'GET' }).validator(getPresignedURLSchema).handler(
     async ({ data }: { data: z.infer<typeof getPresignedURLSchema> }): Promise<string> => {
         const logEntry = await dbGetLogEntry(data.logId)
         const student = await restrictRoles({data: ['student']})

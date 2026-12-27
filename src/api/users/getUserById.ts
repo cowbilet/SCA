@@ -9,7 +9,7 @@ const userStudentIdSchema = z.object({
 })
 
 export const getUserById = createServerFn({ method: 'GET' })
-    .inputValidator(userStudentIdSchema)
+    .validator(userStudentIdSchema)
     .handler(async ({ data }): Promise<User> => {
         const user = await dbGetUserById(data.studentId)
         if (!user) {

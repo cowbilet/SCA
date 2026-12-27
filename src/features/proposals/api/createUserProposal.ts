@@ -23,7 +23,7 @@ const createUserProposalSchema = CreateProposalSchema.extend({
     challenge: challengeSchema.optional(),
 })
 export const createUserProposal = createServerFn({ method: 'POST' })
-    .inputValidator(createUserProposalSchema)
+    .validator(createUserProposalSchema)
     .handler(async ({ data }): Promise<Proposal> => {
         if (!data.award || !data.challenge) {
             throw new Error('Award and challenge must be provided')
