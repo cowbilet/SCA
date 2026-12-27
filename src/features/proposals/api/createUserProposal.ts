@@ -33,7 +33,7 @@ export const createUserProposal = createServerFn({ method: 'POST' })
         // Validate mentor email
         const mentor = await dbGetUserByEmail(mentorEmail)
         if (!mentor || mentor.role !== 'mentor') {
-            throw new Error('Invalid mentor email')
+            throw new Error('No mentor found with this email')
         }
         const studentId = student.userId
         const mentorId = mentor.userId

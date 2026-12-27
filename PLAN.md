@@ -1,13 +1,14 @@
 # Plan: make the app feel instant
 
 ## State
-- **Still planning. No code changes until the user says "start 1.1".**
-- On `develop` at `4ab07bf`, no code changes. Step 1.1 creates `refactor/update-dependencies`.
-- Today: 6 type errors, 5 lint errors.
+- Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
+- 1.1 is staged, waiting for the writeup and commit. Next: 1.2.
 
 ## Agreed decisions
 - No new features: only fix jank, and simplify where possible.
 - No automated tests. Each step is checked by type check, lint, build and using the app.
+- Submitting a proposal waits for the server with a loading state, because the mentor's email may be wrong. Everything
+  else is instant.
 - There is no real student data yet, so databases can be recreated.
 - Store each fact once and work the rest out from it.
 - One branch per numbered step, small commits, major version updates last.
@@ -71,7 +72,6 @@ challenge sent for review. Text on screen can still say "activity".
 | `useCreateChallenge` | `submit-proposal` | It creates a proposal |
 | `submitChallenge.tsx` (exports `StudentSubmission`) | `submission-form` | Same |
 | `getUserChallenge` in `getStudentChallenge.ts` | `get-challenges` | File and function names differ |
-| `getUserByEmail` | `check-mentor-email` | That is its only use |
 | `MentorSidebar` | `advisor-sidebar` | Assessors see it too |
 | `Main`, `MainAdvisorStudentDash` | part of their routes | Vague |
 | `usePendingOptions`, `useStudentsOptions` | files in `queries/` | They aren't hooks |
@@ -94,8 +94,7 @@ Also: `.tsx` only for files that contain JSX, and database tables and columns ar
 
 ## 4. Server rules (`fix/server-rules`)
 - 4.1 One module for the review rules, replacing the server copy and both optimistic copies.
-- 4.2 Permissions: only the addressed mentor reviews; state assessors limited to their state; the mentor email lookup needs
-  a login.
+- 4.2 Permissions: only the addressed mentor reviews; state assessors limited to their state.
 - 4.3 Reviews use POST; creating a proposal is one transaction; changing mentor on resubmit works.
 - 4.4 One `requireUser(...roles)` replaces `ensureSession`, `restrictRoles`, `restrictToSelf` and `restrictStudentData`.
   It is a plain server helper, not a server function, and runs once per request. The session already holds the role
@@ -106,7 +105,7 @@ Also: `.tsx` only for files that contain JSX, and database tables and columns ar
 - 4.8 Removing a log or a file also deletes it from storage. Today files stay there forever.
 - 4.9 Stop using the duplicate columns on the server: the proposal's mentor and the assessor's state.
 
-### Server functions: 26 today, 16 after
+### Server functions: 26 at the start, 15 after
 | Now | Becomes |
 | --- | --- |
 | Five auth functions | `get-current-user`, plus the `requireUser` helper |
@@ -120,7 +119,6 @@ Also: `.tsx` only for files that contain JSX, and database tables and columns ar
 | `createLog`, `editLog`, `deleteLog`, `approveLog` | Kept, simplified |
 | `getFiles`, `getFileUploadURL` | `get-log-files`, `get-upload-url` |
 | `recordUploadedFile` | Gone: file names are saved once, after all uploads finish |
-| `getUserByEmail` | `check-mentor-email` |
 | `getScopedAdminUsers` | `get-admin-users` |
 | `withdrawProposal` | Deleted |
 
