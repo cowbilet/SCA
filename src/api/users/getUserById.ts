@@ -16,10 +16,5 @@ export const getUserById = createServerFn({ method: 'GET' })
             throw new Error('User not found')
         }
         await restrictStudentData({ data: user.userId })
-        return {
-            userId: user.userId,
-            name: user.name,
-            email: user.email,
-            role: user.role,
-        }
+        return user
     })

@@ -17,9 +17,6 @@ export const Route = createFileRoute('/$advisor/$studentId')({
         const studentChallenges = await getStudentAwardAndChallenges({
             data: { studentId },
         })
-        if (!student) {
-            throw new Response('Student not found', { status: 404 })
-        }
         return { student, studentChallenges }
     },
 })

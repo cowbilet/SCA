@@ -2,7 +2,7 @@
 
 ## State
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
-- 1.1 is staged, waiting for the writeup and commit. Next: 1.2.
+- Done: 1.1. Next: 1.2, which needs its chunk plan agreed first.
 
 ## Agreed decisions
 - No new features: only fix jank, and simplify where possible.
