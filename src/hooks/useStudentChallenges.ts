@@ -3,7 +3,7 @@ import { getStudentAwardAndChallenges } from '@/api/students/getStudentAwardAndC
 
 export const useStudentChallengesOptions = (studentId: string) => {
     return queryOptions({
-        queryKey: ['student', 'challenges'],
+        queryKey: ['student', 'challenges', studentId],
         queryFn: () => getStudentAwardAndChallenges({ data: { studentId } }),
     })
 }
