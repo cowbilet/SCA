@@ -31,6 +31,14 @@ const config = defineConfig({
         host: true,
         watch: {
             usePolling: true,
+            // Polling checks every file, and .pnpm-store alone has 40,000
+            ignored: [
+                '**/.pnpm-store/**',
+                '**/.output/**',
+                '**/dist/**',
+                '**/.nitro/**',
+                '**/.tanstack/**',
+            ],
         },
     },
 })
