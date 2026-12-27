@@ -4,11 +4,12 @@
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
 - Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668`, `91357f1`),
   1.6 (`3b4c0a0`, `3ca8fba`), 1.7 (`8f12b25`). 1.8 (`7188c0b`, `ee54a38`), and a fix
-  for log dates during Australian mornings (`172c829`), 1.9 (the commit after
-  it). Next: 1.10, on this same branch, which needs its chunk plan agreed first.
-- Loose end from 1.9: the GitHub check has not run yet. Look at its first result once this branch is pushed.
-- Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
-  on `localhost:5432`, and the Docker Compose one. Ask before wiping any. (Heroku is no longer used.)
+  for log dates during Australian mornings (`172c829`), 1.9 (`3555b95`),
+  1.10 (the commit after it). Step 1 is finished. Next: merge this branch into `develop`, then 2.1 on a new branch,
+  `refactor/structure`, which needs its chunk plan agreed first.
+- Loose end from 1.2: databases made with the old migrations fail on `db:migrate`. For `southerncross` on
+  `localhost:5432`, run `pnpm db:reset`. The Docker Compose one also needs recreating. Ask before wiping either.
+- Test accounts and how to reset them are in `README.md` under Test data.
 
 ## Agreed decisions
 - No new features: only fix jank, and simplify where possible.
@@ -59,13 +60,14 @@ Files are kebab-case. `src/api`, `src/hooks`, `src/db`, `src/types`, `src/utils`
   `@tanstack/devtools-vite` 0.8, `nitro` 3 (exact version) in place of `@tanstack/nitro-v2-vite-plugin`, and
   `.inputValidator()` renamed to `.validator()`.
 - 1.6 better-auth alone. First stop people making themselves admin or assessor, through signup or `/update-user`. Then
-  update it and test login and signup. Admins and assessors are created directly in the database until 1.10.
+  update it and test login and signup. Admins and assessors come from `pnpm db:reset`, or are created directly in
+  the database.
 - 1.7 Format everything with Prettier in one commit, except Markdown and the generated `routeTree.gen.ts`.
 - 1.8 React lint rules. First give `useStudentChallenges` a cache key per student. Then add `eslint-plugin-react-hooks` and
   `@tanstack/eslint-plugin-query`, and fix what they find in `dialog.tsx`, `advisorStudentNavigation.tsx` and
   `activityForm.tsx`. `eslint-plugin-jsx-a11y` waits for step 5, where `FormField` fixes most of what it finds.
 - 1.9 GitHub check on every push: types, lint, formatting and build.
-- 1.10 Seed script with a student, a mentor and both kinds of assessor. `pnpm db:seed` points to a missing file today.
+- 1.10 `pnpm db:reset`: wipes the local database, rebuilds it and adds test accounts with work at every stage.
 
 ## 2. Structure and names (`refactor/structure`)
 Moves and renames only, no behaviour changes, one area per commit. Files that step 5 deletes (the mutation hooks) are
