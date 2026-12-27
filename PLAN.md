@@ -4,8 +4,9 @@
 - Branch `refactor/update-dependencies`, off `develop` at `261ab68`.
 - Done: 1.1, 1.2 (`08bded8`), 1.3 (`0311d8c`), 1.4 (`99d3cb6`). 1.5 (`d6f4668`, `91357f1`),
   1.6 (`3b4c0a0`, `3ca8fba`), 1.7 (`8f12b25`). 1.8 (`7188c0b`, `ee54a38`), and a fix
-  for log dates during Australian mornings (the commit after it). Next: 1.9, on this same branch, which needs its chunk
-  plan agreed first. It must also fix `pnpm lint`, which lints `.output`: make it `eslint src`.
+  for log dates during Australian mornings (`172c829`), 1.9 (the commit after
+  it). Next: 1.10, on this same branch, which needs its chunk plan agreed first.
+- Loose end from 1.9: the GitHub check has not run yet. Look at its first result once this branch is pushed.
 - Loose end from 1.2: databases made with the old migrations fail on `db:migrate` until recreated. That is `southerncross`
   on `localhost:5432`, and the Docker Compose one. Ask before wiping any. (Heroku is no longer used.)
 
